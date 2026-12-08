@@ -1,0 +1,3 @@
+1234УБА|Бат|Toyota Prius|2
+9876УББ|Саруул|Honda Fit|1
+3457УБВ|Тэмүүлэн|Subaru Forester|0
