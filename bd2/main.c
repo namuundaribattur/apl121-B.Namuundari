@@ -23,6 +23,7 @@ static void loadCars(Car cars[], int *count);
 static int saveCars(const Car cars[], int count);
 static int findCarByPlate(const Car cars[], int count, const char *plate);
 static int countAllowedDays(int lastDigit, int day);
+static int plateLastDigit(const char *plate);
 static void addCar(Car cars[], int *count);
 static void listCars(const Car cars[], int count);
 static void filterByDay(const Car cars[], int count);
@@ -100,10 +101,7 @@ static void loadCars(Car cars[], int *count)
     while (*count < MAX_CARS &&
            fscanf(file, "%29[^|]|%59[^|]|%39[^|]|%d\n",
                   plate, owner, make, &violations) == 4) {
-        if (strrchr(plate, '0') || strrchr(plate, '1') || strrchr(plate, '2') ||
-            strrchr(plate, '3') || strrchr(plate, '4') || strrchr(plate, '5') ||
-            strrchr(plate, '6') || strrchr(plate, '7') || strrchr(plate, '8') ||
-            strrchr(plate, '9')) {
+        if (plateLastDigit(plate) >= 0) {
             strcpy(cars[*count].plate, plate);
             strcpy(cars[*count].owner, owner);
             strcpy(cars[*count].make, make);
@@ -146,8 +144,11 @@ static int countAllowedDays(int lastDigit, int day)
 static int plateLastDigit(const char *plate)
 {
     size_t len = strlen(plate);
-    if (len == 0 || !isdigit((unsigned char)plate[len - 1])) return -1;
-    return plate[len - 1] - '0';
+    while (len > 0) {
+        len--;
+        if (isdigit((unsigned char)plate[len])) return plate[len] - '0';
+    }
+    return -1;
 }
 
 static void addCar(Car cars[], int *count)
@@ -157,9 +158,9 @@ static void addCar(Car cars[], int *count)
         puts("Burtgel duursen.");
         return;
     }
-    readLine("Dugaar (suuliin temdegt too baih): ", car.plate, sizeof car.plate);
+    readLine("Dugaar (suuliin tsifriin daraa useg baij bolno): ", car.plate, sizeof car.plate);
     if (plateLastDigit(car.plate) < 0) {
-        puts("Dugaar too-r tugssun baih yostoi.");
+        puts("Dugaar dor hayaj neg tsifrtai baih yostoi.");
         return;
     }
     if (findCarByPlate(cars, *count, car.plate) >= 0) {
@@ -223,7 +224,7 @@ static void sortByViolations(Car cars[], int count)
                 cars[j] = cars[j + 1];
                 cars[j + 1] = temp;
             }
-    puts("Zurchliin toogoor buurah erembeer erэмblev.");
+    puts("Zurchliin toogoor buurah erembeer eremblev.");
 }
 
 static void recordViolation(Car cars[], int count)
@@ -245,7 +246,7 @@ static void showMenu(void)
     puts("\n=== Mashinii burtgel ba yavah erh ===");
     puts("1. Mashin nemekh");
     puts("2. Buh mashin harakh");
-    puts("3. Garaгaar yavah erhtei mashin shuuх");
+    puts("3. Garagaar yavah erhtei mashin shuuh");
     puts("4. Dugaaraar haih");
     puts("5. Zurchliin toogoor erembeleh");
     puts("6. Zurchil burtgeh");
