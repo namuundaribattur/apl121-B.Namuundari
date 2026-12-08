@@ -167,7 +167,7 @@ static void addCar(Car cars[], int *count)
         puts("Ene dugaar burtgeltei baina.");
         return;
     }
-    readLine("Ezэмshigchiin ner: ", car.owner, sizeof car.owner);
+    readLine("Ezemiigchiin ner: ", car.owner, sizeof car.owner);
     readLine("Mashin mark: ", car.make, sizeof car.make);
     car.violations = 0;
     cars[*count] = car;
@@ -182,7 +182,7 @@ static void listCars(const Car cars[], int count)
         puts("Burtgel hooson baina.");
         return;
     }
-    printf("%-16s %-22s %-14s %s\n", "Dugaar", "Ezэмshigch", "Mark", "Zurchil");
+    printf("%-16s %-22s %-14s %s\n", "Dugaar", "Ezemiigch", "Mark", "Zurchil");
     for (i = 0; i < count; i++)
         printf("%-16s %-22s %-14s %d\n", cars[i].plate, cars[i].owner,
                cars[i].make, cars[i].violations);
