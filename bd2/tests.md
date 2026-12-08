@@ -17,4 +17,10 @@
 
 | № | Үр дүн (PASS/FAIL) | Ажиллуулсан огноо | Тэмдэглэл |
 |---|---|---|---|
-| 1–6 | *Өөрийн компьютер дээр ажиллуулсны дараа бөглөнө* | | |
+| 1 | pass |2026.12.8 | mashin burtgelee gej garj irsen tegeed urgeljilj bsn |
+| 2 | pass |2026.12.8 | tuhain udur yvah bolmjtoi 3 mashinii dugaar, ezemshigchiin nerte 7 honogoos heden udur yvah ni haragdaj bn tgd urgeljilj bsn|
+| 3 | pass|2026.12.8 | tuhain udur yvah bolmjtoi 1 mashinii dugaar, ezemshigchiin nerte 7 honogoos heden udur yvah ni haragdaj bn tgd urgeljilj bsn|
+| 4 | pass |2026.12.8 | mashin oldsongui gej haragdaj bn tgd urgeljilj bsn |
+| 5 | pass | 2026.12.8  | dahin asuuj unahguigeer heviin urgeljilj bn|
+| 6 | pass | 2026.12.8  | hadgalagdsan bn |
+
