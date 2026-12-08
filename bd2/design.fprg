@@ -3,7 +3,7 @@
     <attributes>
         <attribute name="name" value="BD2 Mashinii burtgel"/>
         <attribute name="authors" value="student"/>
-        <attribute name="about" value="Tegsh sondgoi odroor yavah erhtei mashin"/>
+        <attribute name="about" value="Tegsh sondgoi udur, zurchleer erembeleh"/>
         <attribute name="saved" value="2026-12-08 12:00:00 PM"/>
         <attribute name="created" value=""/>
         <attribute name="edited" value=""/>
@@ -15,21 +15,53 @@
             <declare name="digit" type="Integer" array="False" size=""/>
             <declare name="day" type="Integer" array="False" size=""/>
             <declare name="total" type="Integer" array="False" size=""/>
+            <declare name="i" type="Integer" array="False" size=""/>
+            <declare name="j" type="Integer" array="False" size=""/>
+            <declare name="temp" type="Integer" array="False" size=""/>
+            <declare name="violations" type="Integer" array="True" size="3"/>
             <assign variable="choice" expression="0"/>
             <while expression="choice != 7">
-                <output expression="&quot;1 Nemekh  2 Jagsaalt  3 Garaгаар shuuh  4 Haih  5 Erembeleh  6 Zurchil  7 Garah&quot;" newline="True"/>
+                <output expression="&quot;1 Nemekh  2 Jagsaalt  3 Garaгaar shuuh  4 Haih  5 Zurchleer erembeleh  6 Zurchil  7 Garah&quot;" newline="True"/>
                 <input variable="choice"/>
                 <if expression="choice == 3">
                     <then>
-                        <output expression="&quot;Dugaar suuliin oron (0-9): &quot;" newline="False"/>
+                        <output expression="&quot;Dugaar suuliin tsifr (0-9): &quot;" newline="False"/>
                         <input variable="digit"/>
+                        <output expression="&quot;Garag (1-7): &quot;" newline="False"/>
+                        <input variable="day"/>
                         <assign variable="total" expression="CountAllowedDays(digit, 1)"/>
-                        <output expression="&quot;7 honogt yavah udur: &quot; &amp; total" newline="True"/>
+                        <if expression="day % 2 == digit % 2">
+                            <then><output expression="&quot;Yavah erhtei; 7 honogt &quot; &amp; total &amp; &quot; udur.&quot;" newline="True"/></then>
+                            <else><output expression="&quot;Ene garagt yavah erhgui.&quot;" newline="True"/></else>
+                        </if>
                     </then>
                     <else>
-                        <if expression="choice == 7">
-                            <then><output expression="&quot;Hadgalaad garna.&quot;" newline="True"/></then>
-                            <else><output expression="&quot;Songoltoo C program dotor guitsetgene.&quot;" newline="True"/></else>
+                        <if expression="choice == 5">
+                            <then>
+                                <output expression="&quot;3 mashinii zurchliin toog oruul:&quot;" newline="True"/>
+                                <for variable="i" start="0" end="2" direction="inc" step="1">
+                                    <input variable="violations[i]"/>
+                                </for>
+                                <for variable="i" start="0" end="1" direction="inc" step="1">
+                                    <for variable="j" start="0" end="1 - i" direction="inc" step="1">
+                                        <if expression="violations[j] &lt; violations[j + 1]">
+                                            <then>
+                                                <assign variable="temp" expression="violations[j]"/>
+                                                <assign variable="violations[j]" expression="violations[j + 1]"/>
+                                                <assign variable="violations[j + 1]" expression="temp"/>
+                                            </then>
+                                            <else/>
+                                        </if>
+                                    </for>
+                                </for>
+                                <output expression="&quot;Zurchliin buurah eremb: &quot; &amp; violations[0] &amp; &quot;, &quot; &amp; violations[1] &amp; &quot;, &quot; &amp; violations[2]" newline="True"/>
+                            </then>
+                            <else>
+                                <if expression="choice == 7">
+                                    <then><output expression="&quot;Hadgalaad garna.&quot;" newline="True"/></then>
+                                    <else><output expression="&quot;Busad songoltiig C program guitsetgene.&quot;" newline="True"/></else>
+                                </if>
+                            </else>
                         </if>
                     </else>
                 </if>
